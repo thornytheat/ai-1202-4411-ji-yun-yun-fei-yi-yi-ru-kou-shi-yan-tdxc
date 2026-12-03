@@ -1,0 +1,267 @@
+{
+  "catalog": {
+    "draft": "late-feed",
+    "expected_generation": 1,
+    "changes": [
+      {
+        "operation": "upsert",
+        "sequence": 2,
+        "identifier": "dispute-new",
+        "title": "运费异议人工补交",
+        "detail": "新增人工补交入口，用于漏传运单的补正。",
+        "source": "登记点5",
+        "district": "南区",
+        "category": "计费类型乙",
+        "partner": "compatible-primer",
+        "tags": [
+          "运费异议",
+          "跨境集运",
+          "control"
+        ],
+        "audience": [
+          "public"
+        ],
+        "opens": 1780000048,
+        "closes": 2051193840,
+        "capacity": 8,
+        "parcel_count": 2.0,
+        "fallback": 8,
+        "quality": 0.95,
+        "flags": []
+      },
+      {
+        "identifier": "dispute-training",
+        "operation": "withdraw",
+        "sequence": 2
+      },
+      {
+        "operation": "upsert",
+        "sequence": 0,
+        "identifier": "dispute-west",
+        "title": "运费异议人工备用",
+        "detail": "人工案件不能跨不同包裹合并申诉。",
+        "source": "登记点3",
+        "district": "北区",
+        "category": "计费类型甲",
+        "partner": "specialty-layer",
+        "tags": [
+          "运费异议",
+          "跨境集运",
+          "control"
+        ],
+        "audience": [
+          "public"
+        ],
+        "opens": 1780000024,
+        "closes": 2051193720,
+        "capacity": 5,
+        "parcel_count": 2.0,
+        "fallback": 8,
+        "quality": 0.76,
+        "flags": []
+      },
+      {
+        "operation": "upsert",
+        "sequence": 2,
+        "identifier": "dispute-west",
+        "title": "运费异议人工备用",
+        "detail": "人工案件不能跨不同包裹合并申诉。",
+        "source": "登记点3",
+        "district": "北区",
+        "category": "计费类型甲",
+        "partner": "specialty-layer",
+        "tags": [
+          "运费异议",
+          "跨境集运",
+          "control"
+        ],
+        "audience": [
+          "public"
+        ],
+        "opens": 1780000024,
+        "closes": 2051193720,
+        "capacity": 8,
+        "parcel_count": 2.0,
+        "fallback": 8,
+        "quality": 0.76,
+        "flags": []
+      },
+      {
+        "operation": "upsert",
+        "sequence": 2,
+        "identifier": "dispute-west",
+        "title": "运费异议人工备用",
+        "detail": "人工案件不能跨不同包裹合并申诉。",
+        "source": "登记点3",
+        "district": "北区",
+        "category": "计费类型甲",
+        "partner": "specialty-layer",
+        "tags": [
+          "运费异议",
+          "跨境集运",
+          "control"
+        ],
+        "audience": [
+          "public"
+        ],
+        "opens": 1780000024,
+        "closes": 2051193720,
+        "capacity": 9,
+        "parcel_count": 2.0,
+        "fallback": 8,
+        "quality": 0.76,
+        "flags": []
+      },
+      {
+        "operation": "upsert",
+        "sequence": 2,
+        "identifier": "dispute-empty",
+        "title": "运费异议线上核算",
+        "detail": "线上复核可以补交包裹尺寸照片和计费截图。",
+        "source": "登记点2",
+        "district": "中区",
+        "category": "计费类型乙",
+        "partner": "compatible-primer",
+        "tags": [
+          "运费异议",
+          "跨境集运",
+          "treatment"
+        ],
+        "audience": [
+          "public"
+        ],
+        "opens": 1780000012,
+        "closes": 1780000000,
+        "capacity": 7,
+        "parcel_count": 2.0,
+        "fallback": 8,
+        "quality": 0.83,
+        "flags": []
+      }
+    ]
+  },
+  "publication": {
+    "draft": "late-feed",
+    "effective_at": 1780000600
+  },
+  "lexicon": {
+    "expected_generation": 1,
+    "effective_at": 1780000600,
+    "entries": [
+      {
+        "source": "体积重复核",
+        "target": "",
+        "priority": 40
+      },
+      {
+        "source": "体积重复核",
+        "target": "运费异议",
+        "priority": 23
+      },
+      {
+        "source": "跨境集运",
+        "target": "运费异议",
+        "priority": 12
+      }
+    ]
+  },
+  "policy": {
+    "expected_generation": 1,
+    "effective_at": 1780000600,
+    "rules": [
+      {
+        "kind": "suspend",
+        "selector": "identifier",
+        "subject": "dispute-north",
+        "opens": 1780000600,
+        "closes": 2051193600,
+        "reason": "billing_branch_paused"
+      }
+    ]
+  },
+  "observations": {
+    "expected_generation": 1,
+    "effective_at": 1780000600,
+    "rows": [
+      {
+        "identifier": "dispute-new",
+        "field": "delay_hours",
+        "sampled": 1780000590,
+        "received": 1780000615,
+        "schema": 2,
+        "unit": "h",
+        "value": 3,
+        "origin": "registered"
+      },
+      {
+        "identifier": "dispute-central",
+        "field": "delay_hours",
+        "sampled": 1780000598,
+        "received": 1780000623,
+        "schema": 4,
+        "unit": "min",
+        "value": 0,
+        "origin": "registered"
+      },
+      {
+        "identifier": "dispute-west",
+        "field": "delay_hours",
+        "sampled": 1780000900,
+        "received": 1780000925,
+        "schema": 2,
+        "unit": "h",
+        "value": 0,
+        "origin": "registered"
+      },
+      {
+        "identifier": "dispute-west",
+        "field": "delay_hours",
+        "sampled": 1780000612,
+        "received": 1780000608,
+        "schema": 2,
+        "unit": "h",
+        "value": 20,
+        "origin": "registered"
+      },
+      {
+        "identifier": "dispute-west",
+        "field": "unmapped_metric",
+        "sampled": 1780000240,
+        "received": 1780000265,
+        "schema": 2,
+        "unit": "h",
+        "value": 1,
+        "origin": "registered"
+      }
+    ]
+  },
+  "query": {
+    "request_id": "after-feed",
+    "subject": "sample-reader",
+    "text": "体积重复核",
+    "at": 1780000680,
+    "amount": 1,
+    "parcel_count": 2.0,
+    "limit": 4
+  },
+  "experiment": {
+    "expected_generation": 1,
+    "effective_at": 1780000600,
+    "trials": [
+      {
+        "name": "dispute-entry",
+        "layer": "dispute-entrypoints",
+        "salt": "edition-evaluation",
+        "priority": 7,
+        "opens": 1780000000,
+        "closes": 2051193600,
+        "limit": 10000,
+        "treatment": 5000,
+        "horizon": 3600,
+        "minimum": 30,
+        "max_failure": 20,
+        "paused": true
+      }
+    ]
+  }
+}

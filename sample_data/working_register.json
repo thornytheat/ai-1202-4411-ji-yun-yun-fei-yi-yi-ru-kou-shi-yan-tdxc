@@ -1,0 +1,223 @@
+{
+  "catalog": {
+    "draft": "morning-register",
+    "expected_generation": 0,
+    "changes": [
+      {
+        "operation": "upsert",
+        "sequence": 1,
+        "identifier": "dispute-north",
+        "title": "运费异议柜台",
+        "detail": "按实重和体积重核验包裹账单，柜台需要原运单。",
+        "source": "登记点1",
+        "district": "北区",
+        "category": "计费类型甲",
+        "partner": "compatible-primer",
+        "tags": [
+          "运费异议",
+          "跨境集运",
+          "control"
+        ],
+        "audience": [
+          "public"
+        ],
+        "opens": 1780000000,
+        "closes": 2051193600,
+        "capacity": 5,
+        "parcel_count": 3.0,
+        "fallback": 8,
+        "quality": 0.92,
+        "flags": []
+      },
+      {
+        "operation": "upsert",
+        "sequence": 1,
+        "identifier": "dispute-central",
+        "title": "运费异议线上核算",
+        "detail": "线上复核可以补交包裹尺寸照片和计费截图。",
+        "source": "登记点2",
+        "district": "中区",
+        "category": "计费类型乙",
+        "partner": "compatible-primer",
+        "tags": [
+          "运费异议",
+          "跨境集运",
+          "treatment"
+        ],
+        "audience": [
+          "public"
+        ],
+        "opens": 1780000012,
+        "closes": 2051193660,
+        "capacity": 7,
+        "parcel_count": 2.0,
+        "fallback": 8,
+        "quality": 0.83,
+        "flags": []
+      },
+      {
+        "operation": "upsert",
+        "sequence": 1,
+        "identifier": "dispute-west",
+        "title": "运费异议人工备用",
+        "detail": "人工案件不能跨不同包裹合并申诉。",
+        "source": "登记点3",
+        "district": "北区",
+        "category": "计费类型甲",
+        "partner": "specialty-layer",
+        "tags": [
+          "运费异议",
+          "跨境集运",
+          "control"
+        ],
+        "audience": [
+          "public"
+        ],
+        "opens": 1780000024,
+        "closes": 2051193720,
+        "capacity": 5,
+        "parcel_count": 2.0,
+        "fallback": 8,
+        "quality": 0.76,
+        "flags": []
+      },
+      {
+        "operation": "upsert",
+        "sequence": 1,
+        "identifier": "dispute-training",
+        "title": "运费异议培训入口",
+        "detail": "培训入口暂停对外受理。",
+        "source": "登记点4",
+        "district": "东区",
+        "category": "计费类型丙",
+        "partner": "specialty-layer",
+        "tags": [
+          "运费异议",
+          "跨境集运",
+          "control"
+        ],
+        "audience": [
+          "public"
+        ],
+        "opens": 1780000036,
+        "closes": 2051193780,
+        "capacity": 2,
+        "parcel_count": 2.0,
+        "fallback": 8,
+        "quality": 0.42,
+        "flags": [
+          "appeal_unavailable"
+        ]
+      }
+    ]
+  },
+  "publication": {
+    "draft": "morning-register",
+    "effective_at": 1780000000
+  },
+  "lexicon": {
+    "expected_generation": 0,
+    "effective_at": 1780000000,
+    "entries": [
+      {
+        "source": "体积重复核",
+        "target": "运费异议",
+        "priority": 20
+      }
+    ]
+  },
+  "policy": {
+    "expected_generation": 0,
+    "effective_at": 1780000000,
+    "rules": []
+  },
+  "observations": {
+    "expected_generation": 0,
+    "effective_at": 1780000000,
+    "rows": [
+      {
+        "identifier": "dispute-north",
+        "field": "delay_hours",
+        "sampled": 1780000240,
+        "received": 1780000265,
+        "schema": 2,
+        "unit": "h",
+        "value": 4.0,
+        "origin": "registered"
+      },
+      {
+        "identifier": "dispute-central",
+        "field": "delay_hours",
+        "sampled": 1780000240,
+        "received": 1780000265,
+        "schema": 1,
+        "unit": "min",
+        "value": 120.0,
+        "origin": "registered"
+      },
+      {
+        "identifier": "dispute-west",
+        "field": "delay_hours",
+        "sampled": 1780000240,
+        "received": 1780000265,
+        "schema": 2,
+        "unit": "h",
+        "value": 7.0,
+        "origin": "registered"
+      },
+      {
+        "identifier": "dispute-training",
+        "field": "delay_hours",
+        "sampled": 1780000240,
+        "received": 1780000265,
+        "schema": 2,
+        "unit": "h",
+        "value": 1.0,
+        "origin": "registered"
+      }
+    ]
+  },
+  "query": {
+    "request_id": "first-look",
+    "subject": "sample-reader",
+    "text": "体积重复核",
+    "at": 1780000400,
+    "amount": 1,
+    "parcel_count": 2.0,
+    "limit": 4
+  },
+  "experiment": {
+    "expected_generation": 0,
+    "effective_at": 1780000000,
+    "trials": [
+      {
+        "name": "dispute-entry",
+        "layer": "dispute-entrypoints",
+        "salt": "edition-evaluation",
+        "priority": 7,
+        "opens": 1780000000,
+        "closes": 2051193600,
+        "limit": 10000,
+        "treatment": 5000,
+        "horizon": 3600,
+        "minimum": 30,
+        "max_failure": 20,
+        "paused": false
+      },
+      {
+        "name": "secondary-entry",
+        "layer": "dispute-entrypoints",
+        "salt": "edition-evaluation",
+        "priority": 2,
+        "opens": 1780000000,
+        "closes": 2051193600,
+        "limit": 10000,
+        "treatment": 5000,
+        "horizon": 3600,
+        "minimum": 30,
+        "max_failure": 20,
+        "paused": false
+      }
+    ]
+  }
+}
